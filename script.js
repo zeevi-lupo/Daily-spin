@@ -108,17 +108,23 @@ function startSearching() {
 }
 
 function redirectToLocker() {
-    // Menangkap parameter pengenal member ("?m=NamaMember") dari tautan ajaib
+    // Menangkap parameter pengenal member ("?m=heisenberg")
     const urlParams = new URLSearchParams(window.location.search);
     const memberName = urlParams.get('m'); 
 
     let finalUrl = baseLockerUrl;
 
-    // Jika diakses menggunakan link ajaib, sambungkan datanya ke Sub ID tracking s1 AdBlueMedia
+    // Jika ada nama member di URL website Anda
     if (memberName) {
-        finalUrl = finalUrl + "?s1=" + encodeURIComponent(memberName);
+        // Cek otomatis: jika link ABM sudah ada tanda tanya (?), sambung pakai "&"
+        // Jika belum ada tanda tanya, baru sambung pakai "?"
+        if (finalUrl.includes('?')) {
+            finalUrl = finalUrl + "&s1=" + encodeURIComponent(memberName);
+        } else {
+            finalUrl = finalUrl + "?s1=" + encodeURIComponent(memberName);
+        }
     }
 
-    // Alihkan target pengunjung ke halaman Content Locker ABM Anda
+    // Alihkan pengunjung ke halaman Content Locker tanpa error
     window.location.href = finalUrl;
 }
