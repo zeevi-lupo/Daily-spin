@@ -18,8 +18,8 @@ function formatDate(dateObj) {
     return `${yyyy}-${mm}-${dd} ${hh}:${min}:${ss}`;
 }
 
-// Kumpulan nominal spin sesuai permintaan Anda (Akan diacak otomatis oleh sistem)
-const spinPool = [1000, 500, 250, 100, 50];
+// Kumpulan nominal spin yang lebih besar (Format teks agar tanda koma tetap rapi)
+const spinPool = ["50,000", "25,000", "15,000", "10,000"];
 
 // Data slot waktu rilis hadiah (tersusun kronologis dari yang terbaru)
 const rewardSlots = [
